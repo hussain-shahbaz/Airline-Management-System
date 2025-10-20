@@ -1,0 +1,62 @@
+﻿@using AirlimeMS.DataAccess
+@model Flight
+@{
+    ViewData["Title"] = "Add Flight";
+    var planes = PlaneDL.GetAllPlanes();
+}
+
+<form method="post">
+    <div class="border p-3 mt-4">
+        <div class="row pb-2">
+            <h2>Add Flight</h2>
+            <hr />
+        </div>
+        <div asp-validation-summary="All"></div>
+
+        <select asp-for="PlaneID" class="form-select">
+            <option value="">-- Select Plane --</option>
+            @foreach (var plane in planes)
+            {
+                <option value="@plane.PlaneID">@plane.Model</option>
+            }
+        </select>
+
+        <div class="mb-3">
+            <label asp-for="Origin" class="form-label"></label>
+            <input asp-for="Origin" class="form-control" />
+            <span asp-validation-for="Origin" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Destination" class="form-label"></label>
+            <input asp-for="Destination" class="form-control" />
+            <span asp-validation-for="Destination" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="DepartureTime" class="form-label"></label>
+            <input asp-for="DepartureTime" type="datetime-local" class="form-control" />
+            <span asp-validation-for="DepartureTime" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ArrivalTime" class="form-label"></label>
+            <input asp-for="ArrivalTime" type="datetime-local" class="form-control" />
+            <span asp-validation-for="ArrivalTime" class="text-danger"></span>
+        </div>
+
+        <div class="row">
+            <div class="col-6">
+                <button type="submit" class="btn btn-primary form-control">Submit</button>
+            </div>
+            <div class="col-6">
+                <a asp-controller="Flight" asp-action="Index" class="btn btn-outline-secondary form-control">Back to Flights</a>
+            </div>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+}

@@ -1,0 +1,48 @@
+﻿@model Flight
+@{
+    ViewData["Title"] = "Edit Flight";
+}
+
+<form method="post">
+    <div class="border p-3 mt-4">
+        <div class="row pb-2">
+            <h2>Edit Flight</h2>
+            <hr />
+        </div>
+        <input asp-for= "FlightID" type="hidden"></input>
+        <input asp-for="PlaneID" type="hidden" />
+        <div asp-validation-summary="All"></div>
+        <div class="mb-3">
+            <label asp-for="Origin" class="form-label"></label>
+            <input asp-for="Origin" class="form-control" />
+            <span asp-validation-for="Origin" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Destination" class="form-label"></label>
+            <input asp-for="Destination" class="form-control" />
+            <span asp-validation-for="Destination" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="DepartureTime" class="form-label"></label>
+            <input asp-for="DepartureTime" type="datetime-local" class="form-control" />
+            <span asp-validation-for="DepartureTime" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="ArrivalTime" class="form-label"></label>
+            <input asp-for="ArrivalTime" type="datetime-local" class="form-control" />
+            <span asp-validation-for="ArrivalTime" class="text-danger"></span>
+        </div>
+        <div class="row">
+            <div class="col-6">
+                <button type="submit" class="btn btn-primary form-control">Update</button>
+            </div>
+            <div class="col-6">
+                <a asp-controller="Flight" asp-action="Index" class="btn btn-outline-secondary form-control">Back to Flights</a>
+            </div>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

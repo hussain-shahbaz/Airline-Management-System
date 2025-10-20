@@ -1,0 +1,49 @@
+﻿@model List<Seat>
+
+@{
+    // Group seats by row and sort
+    var grouped = Model.GroupBy(s => s.RowNumber).OrderBy(g => g.Key);
+}
+
+<hr class="mt-4 mb-2" />
+<div class="d-flex gap-3 align-items-center justify-content-center">
+    <div style="width: 30px; height: 30px; background-color: #ffc107; border: 1px solid black; border-radius: 5px;"></div>
+    <span>Booked</span>
+    <div style="width: 30px; height: 30px; background-color: #f8f9fa; border: 1px solid black; border-radius: 5px;"></div>
+    <span>Available</span>
+</div>
+
+<hr class="mt-4 mb-2" />
+<!-- Wrapper for the plane-shaped boundary -->
+<div class="plane-shape-container"
+     style="border: 3px solid #ccc; border-radius: 20px; padding: 30px; background-color: #f9f9f9; width: fit-content; margin: auto;">
+    <div class="seat-map d-flex flex-column gap-3 align-items-center">
+        @foreach (var row in grouped)
+        {
+            <div class="d-flex gap-2 justify-content-center">
+                @foreach (var seat in row.OrderBy(s => s.ColNumber))
+                {
+                    var booked = !seat.isAvailable;
+                    var seatLabel = seat.ColNumber + seat.RowNumber.ToString();
+                    var backgroundClass = booked ? "bg-warning" : "bg-light";
+
+                    <div class="border rounded text-center @backgroundClass"
+                         style="width: 80px; height: 80px; font-size: 16px; line-height: 80px; margin: 5px; position: relative;">
+                        <strong>@seatLabel</strong>
+
+                        @if (booked)
+                        {
+                            <button onclick="alert('This seat is booked by the user: @BookingDL.GetEmailBySeatID(seat.SeatID, seat.FlightID)')"
+                                    style="background: none; border: none; padding: 0; margin: 0; width: 100%; height: 100%; position: absolute; top: 0; left: 0; cursor: pointer;">
+                            </button>
+                        }
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>
+
+
+
+

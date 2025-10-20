@@ -1,0 +1,27 @@
+﻿<form method="post">
+    <div class="border p-3 mt-4">
+        <h2 class="pb-2">Delete Plane</h2>
+
+        <hr />
+        <div class="mb-3">
+            <label class="form-label">Model</label>
+            <input class="form-control" value="@Model.Model" disabled />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Total Rows</label>
+            <input class="form-control" value="@Model.TotalRows" disabled />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Total Columns</label>
+            <input class="form-control" value="@Model.TotalCols" disabled />
+        </div>
+        <div class="row">
+            <div class="col-6">
+                <button type="submit" class="btn btn-danger form-control">Delete</button>
+            </div>
+            <div class="col-6">
+                <a asp-action="Index" class="btn btn-outline-secondary form-control">Back to List</a>
+            </div>
+        </div>
+    </div>
+</form>

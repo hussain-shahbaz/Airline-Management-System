@@ -1,0 +1,60 @@
+﻿@model List<Seat>
+@{
+    ViewData["Title"] = "Book Flights";
+    Layout = "~/Views/Shared/_UserLayout.cshtml";
+}
+@{
+    int userId = Convert.ToInt32(Context.Request.Query["user_id"]);
+    int flightId = Convert.ToInt32(Context.Request.Query["flight_id"]);
+}
+@{
+    // Group seats by row and sort
+    var grouped = Model.GroupBy(s => s.RowNumber).OrderBy(g => g.Key);
+}
+
+<hr class="mt-4 mb-2" />
+<div class="d-flex gap-3 align-items-center justify-content-center">
+    <div style="width: 30px; height: 30px; background-color: #ffc107; border: 1px solid black; border-radius: 5px;"></div>
+    <span>Booked</span>
+    <div style="width: 30px; height: 30px; background-color: #f8f9fa; border: 1px solid black; border-radius: 5px;"></div>
+    <span>Available</span>
+</div>
+
+<hr class="mt-4 mb-2" />
+<div class="plane-shape-container"
+     style="border: 3px solid #ccc; border-radius: 20px; padding: 30px; background-color: #f9f9f9; width: fit-content; margin: auto;">
+    <div class="seat-map d-flex flex-column gap-3 align-items-center">
+        @foreach (var row in grouped)
+        {
+            <div class="d-flex gap-2 justify-content-center">
+                @foreach (var seat in row.OrderBy(s => s.ColNumber))
+                {
+
+                    var booked = !seat.isAvailable;
+                    var seatLabel = seat.ColNumber + seat.RowNumber.ToString();
+                    var backgroundClass = booked ? "bg-warning" : "bg-light";
+                    if (booked)
+                    {
+                        <div class="border rounded text-center @backgroundClass"
+                             style="width: 80px; height: 80px; font-size: 16px; line-height: 80px; margin: 5px; position: relative; cursor: not-allowed;">
+                            <strong>@seatLabel</strong>
+                        </div>
+                    }
+                    else
+                    {
+                        <form method="get" action="@Url.Action("BookFlight", "BookFlights")" style="margin: 0;">
+                            <input type="hidden" name="seatId" value="@seat.SeatID" />
+                            <input type="hidden" name="userId" value="@userId" />
+                            <input type="hidden" name="flightId" value="@flightId" />
+                            <button type="submit"
+                                    class="border rounded text-center @backgroundClass"
+                                    style="width: 80px; height: 80px; font-size: 16px; line-height: 80px; margin: 5px; cursor: pointer;">
+                                <strong>@seatLabel</strong>
+                            </button>
+                        </form>
+                    }
+                }
+            </div>
+        }
+    </div>
+</div>

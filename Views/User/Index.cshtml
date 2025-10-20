@@ -1,0 +1,63 @@
+﻿@model List<Passenger>
+@if (TempData["success"] != null)
+{
+	<div class="alert alert-success alert-dismissible fade show" role="alert">
+		@TempData["success"]
+		<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+	</div>
+}@if (TempData["error"] != null)
+{
+	<div class="alert alert-danger alert-dismissible fade show" role="alert">
+		@TempData["error"]
+		<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+	</div>
+}
+<div class="container">
+	<div class="row pt-4 pb-3">
+		<div class="col-6">
+			<h2>Passenger</h2>
+		</div>
+	</div>
+</div>
+<table class="table table-bordered table-striped">
+	<thead>
+		<tr>
+			<th>Name</th>
+			<th>Passport Number</th>
+			<th>Email</th>
+			<th>Creation Date</th>
+			<th></th>
+		</tr>
+	<tbody>
+			@if (Model == null || Model.Count == 0)
+			{
+			<tr>
+				<td colspan="5" class="text-center">No Passengers</td>
+			</tr>
+			}
+			else
+			{
+				@foreach (var p in Model)
+				{
+				<tr>
+					<td>@p.Name</td>
+					<td>@p.PassportNumber</td>
+					<td>@p.Email</td>
+					<td>@p.CreatedAt.ToString()</td>
+					<td>
+						<div class="w-80 btn-group" role="group">
+							<a asp-controller="User" asp-action="Edit" asp-route-Id="@p.UserID" class="btn btn-primary mx-2">
+								<i class="bi bi-pencil"></i>
+							</a>
+							<a asp-controller="User" asp-action="Delete" asp-route-Id="@p.UserID" class="btn btn-danger mx-2">
+								<i class="bi bi-trash3"></i>
+							</a>
+						</div>
+					</td>
+				</tr>
+				}
+			}
+
+	</tbody>
+
+</table>
